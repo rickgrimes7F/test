@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JARVIS WORLD</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: radial-gradient(circle at center, #050510, #000000);
+    overflow: hidden;
+    font-family: 'Courier New', monospace;
+    color: #00f7ff;
+}
+
+/* Glow animation */
+.glow {
+    text-align: center;
+    font-size: 3rem;
+    margin-top: 20vh;
+    text-shadow: 0 0 10px #00f7ff,
+                 0 0 20px #00f7ff,
+                 0 0 40px #00f7ff;
+    animation: flicker 2s infinite;
+}
+
+@keyframes flicker {
+    0%, 100% {opacity: 1;}
+    50% {opacity: 0.7;}
+}
+
+/* Typing text */
+#typing {
+    text-align: center;
+    font-size: 1.5rem;
+    margin-top: 20px;
+    color: #00ff9f;
+}
+
+/* Floating particles */
+.particle {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: #00f7ff;
+    box-shadow: 0 0 10px #00f7ff;
+    border-radius: 50%;
+    animation: float linear infinite;
+}
+
+@keyframes float {
+    from {
+        transform: translateY(100vh);
+        opacity: 1;
+    }
+    to {
+        transform: translateY(-10vh);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="glow">⚡ WELCOME TO JARVIS WORLD ⚡</div>
+<div id="typing"></div>
+
+<script>
+// Typing effect
+const text = [
+    "Initializing system...",
+    "Connecting to AI core...",
+    "Access granted...",
+    "Welcome, Commander 👁️",
+    "This is JARVIS World."
+];
+
+let line = 0;
+let charIndex = 0;
+
+function typeEffect() {
+    if (line < text.length) {
+        if (charIndex < text[line].length) {
+            document.getElementById("typing").innerHTML += text[line].charAt(charIndex);
+            charIndex++;
+            setTimeout(typeEffect, 50);
+        } else {
+            document.getElementById("typing").innerHTML += "<br>";
+            line++;
+            charIndex = 0;
+            setTimeout(typeEffect, 500);
+        }
+    }
+}
+
+typeEffect();
+
+// Create particles
+function createParticle() {
+    const particle = document.createElement("div");
+    particle.classList.add("particle");
+
+    particle.style.left = Math.random() * 100 + "vw";
+    particle.style.animationDuration = (Math.random() * 3 + 2) + "s";
+
+    document.body.appendChild(particle);
+
+    setTimeout(() => {
+        particle.remove();
+    }, 5000);
+}
+
+setInterval(createParticle, 100);
+</script>
+
+</body>
+</html>
